@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7 Üniteli Konu Çalışma Rehberi | YBS113 Algoritma Final</title>
+  <style>
+    :root {
+      --bg-page: #f4f5f7;
+      --bg-card: #ffffff;
+      --text-primary: #1a202c;
+      --text-secondary: #4a5568;
+      --brand-navy: #1e3a5f;
+      --brand-navy-light: #2c5282;
+      --accent-gold: #c89d54;
+      --border-color: #e2e8f0;
+      --ok-bg: #f0fdf4;
+      --ok-border: #16a34a;
+      --ok-text: #166534;
+      --err-bg: #fef2f2;
+      --err-border: #dc2626;
+      --err-text: #991b1b;
+      --amber-bg: #fffbeb;
+      --amber-border: #d97706;
+      --blue-bg: #eff6ff;
+      --blue-border: #2563eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.62;
+      padding-bottom: 60px;
+    }
+    header {
+      background: var(--brand-navy);
+      color: #fff;
+      padding: 1.85rem 1.5rem;
+      border-bottom: 4px solid var(--accent-gold);
+    }
+    .header-inner { max-width: 1140px; margin: 0 auto; }
+    .course-tag {
+      display: inline-block;
+      background: rgba(200,157,84,0.22);
+      color: #f6e0b5;
+      border: 1px solid var(--accent-gold);
+      padding: 0.22rem 0.7rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.55rem;
+    }
+    header h1 { font-size: 1.75rem; margin-bottom: 0.35rem; }
+    header p { color: #cbd5e0; font-size: 0.96rem; max-width: 860px; }
+    .portal-nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+    .portal-nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.65rem 1.5rem;
+      overflow-x: auto;
+    }
+    .nav-link {
+      padding: 0.45rem 0.92rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .nav-link:hover { background: #edf2f7; color: var(--brand-navy); }
+    .nav-link.active { background: var(--brand-navy); color: #fff; }
+    .nav-link.gold-pill { border: 1px solid var(--accent-gold); background: #fffaf0; color: #8c631e; }
+    main { max-width: 1140px; margin: 1.5rem auto; padding: 0 1.25rem; }
+    .toolbar {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.25rem;
+      display: grid;
+      gap: 0.75rem;
+    }
+    .toolbar-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; }
+    .unit-pill {
+      padding: 0.42rem 0.88rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: #f8fafc;
+      color: var(--brand-navy);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .unit-pill.final-pill { border-color: var(--accent-gold); background: #fffaf0; color: #7c5210; }
+    .unit-pill.active { background: var(--brand-navy); border-color: var(--brand-navy); color: #fff; }
+    .jump-bar { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .jump-chip {
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.58rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+      color: var(--brand-navy);
+      background: #f8fafc;
+    }
+    .jump-chip.final { border-color: var(--accent-gold); background: #fffbeb; color: #7c5210; }
+    .jump-chip:hover { background: var(--brand-navy); color: #fff; border-color: var(--brand-navy); }
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 0.55rem 0.85rem;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+    .unit-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      scroll-margin-top: 72px;
+    }
+    .unit-section.hidden { display: none; }
+    .unit-header {
+      background: #eef2f6;
+      border-bottom: 1px solid var(--border-color);
+      border-left: 5px solid var(--brand-navy);
+      padding: 1rem 1.3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .unit-header.final { border-left-color: var(--accent-gold); background: #fcf8ee; }
+    .unit-title { font-size: 1.15rem; font-weight: 800; color: var(--brand-navy); display: block; }
+    .unit-badge { font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); }
+    .done-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: #fff;
+      border: 1px solid var(--border-color);
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--brand-navy);
+      cursor: pointer;
+    }
+    .unit-body { padding: 1.3rem 1.45rem; }
+    .topic-group { margin-bottom: 1.35rem; }
+    .topic-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--brand-navy);
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 0.3rem;
+      margin-bottom: 0.65rem;
+    }
+    .topic-text { font-size: 0.94rem; margin-bottom: 0.65rem; color: var(--text-primary); }
+    .academic-list { padding-left: 1.3rem; font-size: 0.93rem; }
+    .academic-list li { margin-bottom: 0.45rem; }
+    code {
+      background: #edf2f7;
+      color: #0f172a;
+      padding: 0.08rem 0.34rem;
+      border-radius: 4px;
+      font-family: Consolas, ui-monospace, monospace;
+      font-size: 0.86em;
+    }
+    pre.c-code {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 0.95rem 1.1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: Consolas, ui-monospace, monospace;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      margin: 0.65rem 0 0.85rem;
+      border-left: 4px solid var(--accent-gold);
+    }
+    pre.c-code code { background: none; color: inherit; padding: 0; font-size: inherit; }
+    .warn-box {
+      background: var(--amber-bg);
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--amber-border);
+      border-radius: 6px;
+      padding: 0.8rem 1rem;
+      margin: 0.75rem 0;
+      font-size: 0.9rem;
+      color: #78350f;
+    }
+    .info-box {
+      background: var(--blue-bg);
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--blue-border);
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+      margin: 0.75rem 0;
+      font-size: 0.91rem;
+      color: #1e3a8a;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; font-size: 0.88rem; }
+    th, td { border: 1px solid var(--border-color); padding: 0.55rem 0.75rem; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; color: var(--brand-navy); font-weight: 700; }
+    .mini-wrap {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 2px dashed var(--border-color);
+    }
+    .mini-title { font-size: 0.95rem; font-weight: 800; color: var(--brand-navy); margin-bottom: 0.75rem; }
+    .mq-card {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .mq-q { font-size: 0.92rem; font-weight: 600; margin-bottom: 0.6rem; color: var(--text-primary); }
+    .mq-opts { display: grid; gap: 0.4rem; }
+    .mq-opt {
+      display: flex;
+      gap: 0.55rem;
+      text-align: left;
+      padding: 0.48rem 0.75rem;
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 0.87rem;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+    .mq-opt:hover:not(:disabled) { border-color: var(--brand-navy); background: #eff6ff; }
+    .mq-opt.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 700; }
+    .mq-opt.err { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); text-decoration: line-through; }
+    .mq-exp {
+      display: none;
+      margin-top: 0.6rem;
+      padding: 0.6rem 0.8rem;
+      background: #fff;
+      border-left: 4px solid var(--accent-gold);
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .mq-exp.show { display: block; }
+    footer {
+      background: var(--brand-navy);
+      color: #a0aec0;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.86rem;
+      margin-top: 2rem;
+    }
+    footer strong { color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <span class="course-tag">YBS113 Algoritmaya Giriş ve Programlama • Konu Rehberi</span>
+      <h1>7 Üniteli Final Konu Çalışma Rehberi</h1>
+      <p>Ders 7, 8, 9 ve Diziler (4 Final Çekirdek ünitesi) ile Ders 2–6 özetleri; birebir ders kod örnekleri, slayt hata uyarıları ve ünite sonu 21 kontrol sorusu.</p>
+    </div>
+  </header>
+
+  <nav class="portal-nav">
+    <div class="portal-nav-inner">
+      <a href="index.html" class="nav-link">🏠 Ana Sayfa</a>
+      <a href="konu_calisma_rehberi.html" class="nav-link active">📖 7 Ünite Konu Rehberi</a>
+      <a href="dongu_ve_fonksiyon_atolyesi.html" class="nav-link">🔄 Döngü &amp; Fonksiyon Atölyesi</a>
+      <a href="dizi_ve_matris_atolyesi.html" class="nav-link">🧱 Dizi &amp; Matris Atölyesi</a>
+      <a href="final_deneme_sinavi.html" class="nav-link gold-pill">✍️ 7 Final Provası (200 Soru)</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <button type="button" class="unit-pill active" onclick="setScope('all', this)">Tümü (7 Ünite)</button>
+          <button type="button" class="unit-pill final-pill" onclick="setScope('final', this)">Final Çekirdek (Ü1–Ü4)</button>
+          <button type="button" class="unit-pill" onclick="setScope('review', this)">Quiz &amp; Vize Özeti (Ü5–Ü7)</button>
+        </div>
+        <input type="search" id="searchInput" class="search-input" placeholder="Konu, operatör veya kavram ara (ör. #undef, shadowing, A[1][1], do-while)..." oninput="applyFilters()" />
+      </div>
+      <div class="jump-bar">
+        <a class="jump-chip final" href="#u1">Ü1: Döngüler &amp; Ternary (D7)</a>
+        <a class="jump-chip final" href="#u2">Ü2: goto, Önişlemci &amp; Fonksiyon (D8)</a>
+        <a class="jump-chip final" href="#u3">Ü3: Kapsam, return &amp; Prototip (D9)</a>
+        <a class="jump-chip final" href="#u4">Ü4: 1B &amp; 2B Diziler</a>
+        <a class="jump-chip" href="#u5">Ü5: C Temelleri &amp; I/O (D5)</a>
+        <a class="jump-chip" href="#u6">Ü6: if-else, Cast &amp; switch (D6)</a>
+        <a class="jump-chip" href="#u7">Ü7: Akış Şeması &amp; Sayı Sist. (D2–4)</a>
+      </div>
+    </div>
+
+    <!-- UNIT 1 -->
+    <section class="unit-section" id="u1" data-scope="final">
+      <div class="unit-header final">
+        <div>
+          <span class="unit-badge">FİNAL ÇEKİRDEK • AGPDers7 (28 Slayt)</span>
+          <span class="unit-title">Ünite 1: Ön/Son Artırma, Gelişmiş Atama, Ternary (? :) ve Döngüler</span>
+        </div>
+        <label class="done-toggle"><input type="checkbox" data-unit="u1" onchange="toggleDone('u1', this.checked)" /> Tamamlandı</label>
+      </div>
+      <div class="unit-body">
+        <div class="topic-group">
+          <h3 class="topic-title">1. Artırma/Azaltma (++ / --) ve Gelişmiş Atama Operatörleri</h3>
+          <ul class="academic-list">
+            <li><strong>Ön ek (prefix) <code>++i</code> / <code>--i</code>:</strong> Değişkenin değerini işlemden <strong>önce</strong> 1 artırır/azaltır. Örnek: <code>i=10, j=60; printf("%d %d", ++i, --j);</code> çıktısı <code>11 59</code>.</li>
+            <li><strong>Son ek (postfix) <code>i++</code> / <code>j--</code>:</strong> İşlemde önce eski değeri kullanır, <strong>sonra</strong> 1 artırır/azaltır. Aynı değerlerle <code>printf("%d %d", i++, j--);</code> çıktısı <code>10 60</code> olur; sonrasında <code>i=11, j=59</code>.</li>
+            <li><strong>Gelişmiş atama (<code>+=, -=, *=, /=, %=</code>):</strong> Sağ taraftaki tüm ifade parantez içine alınmış gibi işlenir: <code>j *= 3 + x</code> &equiv; <code>j = j * (3 + x)</code>. Geçmiş sınav örneği: <code>A=10, B=20</code> iken <code>B *= A * A</code> &rarr; <code>20 * 100 = 2000</code>.</li>
+          </ul>
+        </div>
+        <div class="topic-group">
+          <h3 class="topic-title">2. Koşul Operatörü — Ternary (<code>? :</code>)</h3>
+          <p class="topic-text">Kalıp: <code>koşul ? doğruysa_çalışacak : yanlışsa_çalışacak</code>. Akış diyagramı iki yönlü <code>if-else</code> ile birebir aynıdır.</p>
+          <pre class="c-code"><code>int s = (x &lt; 0) ? -1 : x * x;  // x &lt; 0 ise s = -1, değilse s = x²</code></pre>
+        </div>
+        <div class="topic-group">
+          <h3 class="topic-title">3. Döngüler: while, do-while ve for</h3>
+          <ul class="academic-list">
+            <li><strong><code>while (koşul) { ... }</code>:</strong> Koşulu girişte sınar; baştan yanlışsa <strong>hiç çalışmaz</strong>. Slayt örneği: <code>int i=0; while(i++ &lt; 10) printf("%2d\n", i);</code> &rarr; <code>1..10</code> basar, çıkışta <code>i=11</code> olur.</li>
+            <li><strong><code>do { ... } while (koşul);</code>:</strong> Koşulu çıkışta sınar; <strong>en az 1 kez çalışır</strong> ve sondaki <code>;</code> zorunludur.</li>
+            <li><strong><code>for (ilk_deger; koşul; adım)</code>:</strong> İteratif işlemler ve dizilerde temel döngüdür. <strong>Özel durum (s. 27–28):</strong> <code>for ( ; i &lt; 10; )</code> biçiminde ilk değer ve artırma boş bırakılabilir (iki <code>;</code> korunur).</li>
+          </ul>
+          <pre class="c-code"><code>// Geçmiş Final Çıkmış (Faktöriyel)          // Geçmiş Final Çıkmış (while izleme)
+int fakt = 1, i;                             int a = 10, b = 3;
+for (i = 2; i &lt;= sayi; i++) {               while (a &gt; b) {
+    fakt *= i;                                   b *= 2;
+}                                                printf("%d ", ++a);  // Döngü içi: 11 12
+                                             }
+                                             printf("%d %d", b += a, a); // Sonrası: 24 12</code></pre>
+          <div class="warn-box"><strong>Slayt Hatası Uyarısı (AGPDers7 s. 15 &amp; s. 23):</strong> 3 sayıdan en büyüğü slaytında 3. dalda <code>sayi_3 &gt;= sayi_1 &amp;&amp; sayi_3 &gt;= sayi_1</code> yazılmış (ikincisi <code>sayi_2</code> olmalı). <code>do-while</code> örneğinde ise alt satıra taşan yorumun başında <code>//</code> unutulmuş.</div>
+        </div>
+        <div class="mini-wrap" data-mini="u1"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 2 -->
+    <section class="unit-section" id="u2" data-scope="final">
+      <div class="unit-header final">
+        <div>
+          <span class="unit-badge">FİNAL ÇEKİRDEK • AGPDers8 (28 Slayt)</span>
+          <span class="unit-title">Ünite 2: goto, Önişlemci Makroları ve Fonksiyon Temelleri</span>
+        </div>
+        <label class="done-toggle"><input type="checkbox" data-unit="u2" onchange="toggleDone('u2', this.checked)" /> Tamamlandı</label>
+      </div>
+      <div class="unit-body">
+        <div class="topic-group">
+          <h3 class="topic-title">1. goto Yapısı ve Spagetti Kod</h3>
+          <p class="topic-text"><code>goto</code> bir döngü değildir ancak <code>if</code> ve etiket (<code>etiket_adi:</code>) ile döngü gibi çalıştırılabilir. Çok kullanılması akışı bozup okunması zor <strong>spagetti kod</strong> ürettiği için önerilmez.</p>
+          <pre class="c-code"><code>int i = 0;
+baslangic:
+printf("%d ", i);
+i++;
+if (i &lt; 5) goto baslangic;   // Çıktı: 0 1 2 3 4</code></pre>
+        </div>
+        <div class="topic-group">
+          <h3 class="topic-title">2. Önişlemci Direktifleri: #define, #undef, #ifdef, #ifndef, #else, #endif</h3>
+          <ul class="academic-list">
+            <li><strong><code>#define PI 3.14</code>:</strong> Değişken değildir; derleyici çalışmadan önce metin ikamesi yapar. Sonuna <code>;</code> konmaz. Ders 8'de <code>#define ekrana_yazdir printf</code> ve <code>#define deger_al scanf</code> örnekleri verilmiştir.</li>
+            <li><strong><code>#undef PI</code>:</strong> Daha önce tanımlanan <code>PI</code> makrosunu iptal eder.</li>
+            <li><strong><code>#ifdef</code> / <code>#ifndef</code>:</strong> <code>#ifdef</code> makro tanımlıysa, <code>#ifndef</code> makro tanımlı değilse kod bloğunu derlemeye alır. Her ikisi de <code>#endif</code> ile kapatılır.</li>
+          </ul>
+          <pre class="c-code"><code>#define PI 3.14
+#undef PI              // PI artık tanımsız!
+#ifdef PI
+    printf("Alan hesaplandi");
+#else
+    printf("HATA: PI tanimli degildir.");   // Bu kol derlenir ve çalışır!
+#endif</code></pre>
+        </div>
+        <div class="topic-group">
+          <h3 class="topic-title">3. Fonksiyonlar, void, Parametre ve Argüman</h3>
+          <ul class="academic-list">
+            <li><strong>Tek <code>main()</code> kuralı:</strong> Her C programında yalnızca bir <code>main()</code> vardır; tüm fonksiyonlar doğrudan veya dolaylı olarak <code>main()</code> üzerinden çağrılır.</li>
+            <li><strong><code>void</code> kullanımı:</strong> Fonksiyon adının önündeki <code>void</code> değer döndürmediğini, parantez içindeki <code>void</code> parametre almadığını belirtir (<code>void catiyi_ciz(void)</code>).</li>
+            <li><strong>Parametre vs Argüman:</strong> Tanımdaki değişkenler <strong>parametre</strong> (<code>void kat_ciz(char sol, char sag)</code>), çağrıdaki değerler <strong>argüman</strong>dır (<code>kat_ciz('*', '#')</code>). Normal aktarım değerle kopyalamadır (pass by value).</li>
+          </ul>
+        </div>
+        <div class="mini-wrap" data-mini="u2"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 3 -->
+    <section class="unit-section" id="u3" data-scope="final">
+      <div class="unit-header final">
+        <div>
+          <span class="unit-badge">FİNAL ÇEKİRDEK • AGPDers9 (15 Slayt)</span>
+          <span class="unit-title">Ünite 3: Yerel/Global Kapsam, Gölgeleme (Shadowing), return ve Prototipler</span>
+        </div>
+        <label class="done-toggle"><input type="checkbox" data-unit="u3" onchange="toggleDone('u3', this.checked)" /> Tamamlandı</label>
+      </div>
+      <div class="unit-body">
+        <div class="topic-group">
+          <h3 class="topic-title">1. Yerel (Local) ve Global Değişkenler</h3>
+          <ul class="academic-list">
+            <li><strong>Yerel değişken:</strong> Sadece tanımlandığı fonksiyon/blok içinde geçerlidir. <code>main()</code> ve <code>kare_hesapla()</code> içindeki <code>int a</code> değişkenleri bellekte ayrı adreslerdedir; biri değişince diğeri etkilenmez. İlk değer verilmezse çöp değer taşır.</li>
+            <li><strong>Global değişken:</strong> Tüm fonksiyonların dışında tanımlanır, tek bellek adresi kullanır, ilk değer verilmezse otomatik <code>0</code> olur. <strong>Kritik kural:</strong> Yalnızca tanımlandığı satırın <strong>altındaki</strong> fonksiyonlar erişebilir!</li>
+            <li><strong>Blok içi "daha lokal" gölgeleme (Ders 9 s. 10):</strong> Süslü parantez bloğu içinde aynı isimle yeni değişken (<code>int i = 100;</code>) tanımlanırsa dıştaki <code>i</code> korunur; blok bitince dıştaki <code>i</code> kaldığı yerden devam eder.</li>
+          </ul>
+          <pre class="c-code"><code>int i = 4, j = 10;
+i++;                             // Dış i = 5
+if (j &gt; 0) printf("%d ", i);     // 5 yazar
+if (j &gt; 0) {
+    int i = 100;                 // Yeni (daha lokal) i = 100
+    printf("%d ", i);            // 100 yazar
+}                                // İç i bellekten silindi
+printf("%d", i);                 // Dış i hâlâ 5! Çıktı: 5 100 5</code></pre>
+        </div>
+        <div class="topic-group">
+          <h3 class="topic-title">2. return İfadesi ve Fonksiyon Prototipleri</h3>
+          <ul class="academic-list">
+            <li><strong><code>return</code>:</strong> Çağıran yere tek bir değer döndürür ve fonksiyonu o anda sonlandırır (sonrasındaki satırlar çalışmaz). Dönüş tipiyle döndürülen değer uyumlu olmalıdır.</li>
+            <li><strong>Prototip:</strong> Fonksiyon gövdeleri <code>main()</code> altına yazılacaksa derleyiciye üstte imza bildirilir: <code>int toplama(int, int);</code>. Parametre adları isteğe bağlı, sondaki <code>;</code> zorunludur.</li>
+          </ul>
+          <div class="warn-box"><strong>Slayt Hatası Uyarısı (AGPDers9 s. 13):</strong> <code>float bolme(int x, int y){ return x / y; }</code> ifadesi tamsayı bölmesi yapar (<code>5/2 = 2.00</code>); gerçek ondalıklı sonuç için <code>return (float)x / y;</code> yazılmalı ve <code>float</code> sonuç <code>%d</code> yerine <code>%f</code> ile basılmalıdır.</div>
+        </div>
+        <div class="mini-wrap" data-mini="u3"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 4 -->
+    <section class="unit-section" id="u4" data-scope="final">
+      <div class="unit-header final">
+        <div>
+          <span class="unit-badge">FİNAL ÇEKİRDEK • diziler.pdf (29 Slayt)</span>
+          <span class="unit-title">Ünite 4: Tek Boyutlu ve Çok Boyutlu (2B) Diziler</span>
+        </div>
+        <label class="done-toggle"><input type="checkbox" data-unit="u4" onchange="toggleDone('u4', this.checked)" /> Tamamlandı</label>
+      </div>
+      <div class="unit-body">
+        <div class="topic-group">
+          <h3 class="topic-title">1. Tek Boyutlu Diziler, Bellek ve İndis Kuralları</h3>
+          <ul class="academic-list">
+            <li>Aynı isim altında, <strong>aynı veri türünden</strong> birden fazla değer tutar; tüm elemanlar <strong>bellekte ardışık</strong> saklanır.</li>
+            <li>Tanımlama: <code>int dizi[10];</code> (geçmiş final sorusu). Eleman sayısı sabit tamsayı veya <code>#define</code> sembolik sabiti olmalıdır; değişken olamaz.</li>
+            <li>İndisler daima <strong>0'dan başlar</strong>, en büyük indis <code>eleman_sayisi - 1</code> olur. Bellek boyutu = <code>eleman_sayisi × sizeof(tip)</code> (modern sistemde <code>int=4</code> bayt; slayt DOS örneğinde <code>int=2</code> bayt &rarr; <code>a[6] = 12 bayt</code>).</li>
+            <li><strong>Kritik ayrım (s. 9):</strong> <code>a[i] + 1</code> i. elemanın değerini 1 artırır; <code>a[i + 1]</code> ise bir sonraki indisteki elemanı okur.</li>
+          </ul>
+        </div>
+        <div class="topic-group">
+          <h3 class="topic-title">2. İlk Değer Atama Kuralları (4 Altın Kural)</h3>
+          <table>
+            <thead><tr><th>Örnek</th><th>Sonuç</th></tr></thead>
+            <tbody>
+              <tr><td><code>int a[5] = {4, 5, 3, 1, 8};</code></td><td>Tüm 5 eleman sırayla atanır (küme parantezi sonrası <code>;</code> unutma).</td></tr>
+              <tr><td><code>int a[5] = {4, 5};</code> veya <code>{0};</code></td><td>Eksik kalan elemanlar otomatik <strong>0</strong> olur (<code>4, 5, 0, 0, 0</code>).</td></tr>
+              <tr><td><code>int a[3] = {1, 2, 3, 4};</code></td><td>Boyuttan fazla eleman &rarr; <strong>derleme hatası</strong>.</td></tr>
+              <tr><td><code>int a[5];</code> (yerel) / <code>int a[] = {4,5,3};</code></td><td>İlk değersiz yerel dizi <strong>çöp değer</strong> taşır; boyutsuz ilk değerde boyut otomatik <code>3</code> olur.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="topic-group">
+          <h3 class="topic-title">3. Çok Boyutlu (2B) Diziler ve Matrisler</h3>
+          <ul class="academic-list">
+            <li>C dili en az <strong>12 boyuta</strong> kadar destek verir; tüm elemanlar bellekte yine <strong>ardışık</strong> saklanır.</li>
+            <li>Tanımlama: <code>int a[satir][sutun];</code>. Örnek <code>int a[3][4];</code> &rarr; 3 satır (<code>0..2</code>), 4 sütun (<code>0..3</code>) = 12 eleman.</li>
+            <li><strong>Geçmiş Final Çıkmış:</strong> 3×3 <code>A</code> matrisinin tam ortasındaki eleman <code>A[1][1]</code>'dir.</li>
+          </ul>
+          <pre class="c-code"><code>// diziler.pdf s. 27-28: 4x6 matrisin her sütununun toplamını bulma
+int a[4][6], sutun[6] = {0}, i, j;
+for (i = 0; i &lt; 4; i++)
+    for (j = 0; j &lt; 6; j++)
+        sutun[j] = sutun[j] + a[i][j];</code></pre>
+        </div>
+        <div class="mini-wrap" data-mini="u4"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 5 -->
+    <section class="unit-section" id="u5" data-scope="review">
+      <div class="unit-header">
+        <div>
+          <span class="unit-badge">QUİZ TEKRARI • AGPDers5 (44 Slayt)</span>
+          <span class="unit-title">Ünite 5: C Temelleri, Önişlemci, Veri Tipleri, I/O ve Operatörler</span>
+        </div>
+        <label class="done-toggle"><input type="checkbox" data-unit="u5" onchange="toggleDone('u5', this.checked)" /> Tamamlandı</label>
+      </div>
+      <div class="unit-body">
+        <div class="topic-group">
+          <h3 class="topic-title">Sınavda En Sık Sorulan Ders 5 Kuralları</h3>
+          <ul class="academic-list">
+            <li><strong>Önişlemci (Geçmiş Final):</strong> <code>#include &lt;stdio.h&gt;</code> gibi direktifler program derlendikten sonra değil, <strong>derlenmeden önce</strong> işletilir.</li>
+            <li><strong>Değişken adları:</strong> Rakamla başlayamaz, boşluk/<code>-</code> içeremez, anahtar sözcük olamaz; büyük/küçük harf duyarlıdır (<code>Sayi != sayi</code>).</li>
+            <li><strong><code>scanf</code> (Geçmiş Final):</strong> Doğru kullanım <code>scanf("%d", &amp;sayi);</code> — çift tırnak ve <code>&amp;</code> adres operatörü zorunlu!</li>
+            <li><strong>Operatörler (Geçmiş Final):</strong> Tek <code>=</code> atamadır, karşılaştırma operatörü değildir (eşitlik: <code>==</code>). Mod (<code>%</code>) sadece tamsayılarda çalışır. <code>&amp;&amp;</code> operatörü <code>||</code>'dan önceliklidir; aralık kontrolü <code>x &gt;= 10 &amp;&amp; x &lt;= 20</code> yazılır.</li>
+          </ul>
+        </div>
+        <div class="mini-wrap" data-mini="u5"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 6 -->
+    <section class="unit-section" id="u6" data-scope="review">
+      <div class="unit-header">
+        <div>
+          <span class="unit-badge">QUİZ TEKRARI • AGPDers6 (32 Slayt)</span>
+          <span class="unit-title">Ünite 6: Koşullar (if-else), Tip Dönüşümü (Cast) ve switch-case</span>
+        </div>
+        <label class="done-toggle"><input type="checkbox" data-unit="u6" onchange="toggleDone('u6', this.checked)" /> Tamamlandı</label>
+      </div>
+      <div class="unit-body">
+        <div class="topic-group">
+          <h3 class="topic-title">Sınavda En Sık Sorulan Ders 6 Kuralları</h3>
+          <ul class="academic-list">
+            <li><strong>Tamsayı Bölmesi &amp; Cast (2 Geçmiş Final Sorusu!):</strong> <code>1 / 4</code> tamsayı bölmesiyle <code>0</code> verir. <code>y</code>'yi ondalıklıya çevirmek için doğru yazım: <code>x = (float)y / z;</code>. Dikkat: <code>(float)(y / z)</code> önce tamsayı bölmesi yapar!</li>
+            <li><strong><code>if</code> tuzakları:</strong> <code>if (x = 5)</code> atama yapar ve doğru (true) çıkar; <code>if (a &gt; 10);</code> noktalı virgülü gövdeyi boş bırakır; <code>else</code> en yakın eşleşmemiş <code>if</code>'e bağlanır.</li>
+            <li><strong><code>switch-case</code> (Geçmiş Final):</strong> Yalnızca tamsayı/<code>char</code> alır (<code>float</code> yasak), <code>case</code> sabit olmalıdır. Her <code>case</code> sonunda <code>break;</code> yazılmazsa alttaki <code>case</code>'lere taşar (fall-through).</li>
+          </ul>
+        </div>
+        <div class="mini-wrap" data-mini="u6"></div>
+      </div>
+    </section>
+
+    <!-- UNIT 7 -->
+    <section class="unit-section" id="u7" data-scope="review">
+      <div class="unit-header">
+        <div>
+          <span class="unit-badge">VİZE ÖZETİ • AGPDers2–4</span>
+          <span class="unit-title">Ünite 7: Algoritma, Akış Şemaları ve Sayı Sistemleri / Tümleme</span>
+        </div>
+        <label class="done-toggle"><input type="checkbox" data-unit="u7" onchange="toggleDone('u7', this.checked)" /> Tamamlandı</label>
+      </div>
+      <div class="unit-body">
+        <div class="topic-group">
+          <h3 class="topic-title">1. Algoritma ve Akış Şeması Sembolleri</h3>
+          <ul class="academic-list">
+            <li><strong>Temel semboller:</strong> Elips (Başla/Bitir), Paralelkenar (Girdi/Çıktı), Dikdörtgen (İşlem/Atama), Eşkenar Dörtgen / Baklava (Karar/Koşul).</li>
+            <li><strong>Geçmiş Final (2 Soru):</strong> İsmini 100 defa yazdırma &rarr; <strong>döngüsel akış şeması</strong>. <code>X=0</code> başlayıp <em>yaz &rarr; X=X+1 &rarr; sor</em> döngüsünde tam 50 kez yazmak için baklava koşulu: <strong><code>X &lt; 50</code></strong>.</li>
+          </ul>
+        </div>
+        <div class="topic-group">
+          <h3 class="topic-title">2. Sayı Sistemleri ve 1'e / 2'ye Tümleme</h3>
+          <ul class="academic-list">
+            <li><strong>İkilik &harr; Sekizlik:</strong> Sağdan 3'erli bit grupları (<code>000..111</code> = <code>0..7</code>).</li>
+            <li><strong>İkilik &harr; Onaltılık (Geçmiş Final):</strong> Sağdan 4'erli bit grupları (<code>A=10, B=11, C=12, D=13, E=14, F=15</code>). Örnek: <code>(11010101)₂</code> &rarr; <code>1101 (D)</code> ve <code>0101 (5)</code> &rarr; <strong><code>D5</code></strong>.</li>
+            <li><strong>1'e Tümleme:</strong> Tüm bitleri tersle (<code>0&harr;1</code>). <strong>2'ye Tümleme:</strong> 1'e tümleyene <code>+1</code> ekle (işaretli negatif sayı gösterimi; en sol bit MSB=1 ise negatif).</li>
+          </ul>
+          <div class="info-box"><strong>1. Hafta Notu:</strong> Hoca bu dönem 1. haftadan sormayacağını belirttiği için 1. hafta konusu sınav çekirdeğine dâhil edilmemiştir; geçen yılın 1. hafta çıkmış sorusu yalnızca <strong>Prova 7</strong>'de arşiv notuyla yer alır.</div>
+        </div>
+        <div class="mini-wrap" data-mini="u7"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Aksaray Üniversitesi (ASÜ) — YBS113 Algoritmaya Giriş ve Programlama</strong></p>
+    <p>7 Üniteli Final Konu Rehberi • 21 dengeli kontrol sorusu.</p>
+  </footer>
+
+  <script src="final_soru_bankasi.js"></script>
+  <script>
+    const STORAGE_KEY = 'ybs113_final_progress';
+    const LETTERS = ['A','B','C','D','E'];
+    let curScope = 'all';
+
+    function esc(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function fmtText(s) {
+      return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+    }
+    function getProgress() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (e) { return {}; } }
+    function saveProgress(p) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch (e) {} }
+
+    function toggleDone(uid, val) {
+      const p = getProgress();
+      p.units = p.units || {};
+      p.units[uid] = val;
+      saveProgress(p);
+    }
+
+    function syncCheckboxes() {
+      const p = getProgress();
+      const map = p.units || {};
+      document.querySelectorAll('input[data-unit]').forEach(cb => {
+        cb.checked = !!map[cb.dataset.unit];
+      });
+    }
+
+    function setScope(sc, btn) {
+      curScope = sc;
+      document.querySelectorAll('.unit-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      document.querySelectorAll('.unit-section').forEach(sec => {
+        const scOk = curScope === 'all' || sec.dataset.scope === curScope;
+        const txtOk = !q || sec.textContent.toLowerCase().includes(q);
+        sec.classList.toggle('hidden', !(scOk && txtOk));
+      });
+    }
+
+    function renderMiniChecks() {
+      document.querySelectorAll('.mini-wrap[data-mini]').forEach(box => {
+        const uid = box.dataset.mini;
+        const list = (typeof MINI_CHECKS !== 'undefined' && MINI_CHECKS[uid]) ? MINI_CHECKS[uid] : [];
+        if (!list.length) return;
+        box.innerHTML = `<div class="mini-title">Ünite Sonu Kontrol Soruları (${list.length} Soru)</div>` + list.map((m, idx) => {
+          const opts = m.options.map((o, oi) =>
+            `<button type="button" class="mq-opt" onclick="checkMini('${m.id}', ${oi}, '${m.answer}', this)"><strong>${LETTERS[oi]})</strong><span>${fmtText(o)}</span></button>`
+          ).join('');
+          return `
+            <div class="mq-card" id="mini-${m.id}">
+              <div class="mq-q">${idx + 1}. ${fmtText(m.q)}</div>
+              <div class="mq-opts">${opts}</div>
+              <div class="mq-exp" id="exp-${m.id}"><strong>Açıklama:</strong> ${fmtText(m.exp)}</div>
+            </div>
+          `;
+        }).join('');
+      });
+    }
+
+    function checkMini(mid, chosenIdx, correctLetter, btn) {
+      const card = document.getElementById('mini-' + mid);
+      const btns = card.querySelectorAll('.mq-opt');
+      const corrIdx = LETTERS.indexOf(correctLetter);
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === corrIdx) b.classList.add('ok');
+        else if (i === chosenIdx) b.classList.add('err');
+      });
+      document.getElementById('exp-' + mid).classList.add('show');
+    }
+
+    function handleHash() {
+      const h = location.hash.replace('#', '');
+      if (!h) return;
+      const el = document.getElementById(h);
+      if (el) {
+        if (el.classList.contains('hidden')) {
+          curScope = 'all';
+          document.getElementById('searchInput').value = '';
+          document.querySelectorAll('.unit-pill').forEach((b, i) => b.classList.toggle('active', i === 0));
+          applyFilters();
+        }
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    window.addEventListener('hashchange', handleHash);
+    renderMiniChecks();
+    syncCheckboxes();
+    handleHash();
+  </script>
+</body>
+</html>

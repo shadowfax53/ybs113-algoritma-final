@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dizi, Matris ve Final Tuzak Atölyesi | YBS113 Final</title>
+  <style>
+    :root {
+      --bg-page: #f4f5f7;
+      --bg-card: #ffffff;
+      --text-primary: #1a202c;
+      --text-secondary: #4a5568;
+      --brand-navy: #1e3a5f;
+      --brand-navy-light: #2c5282;
+      --accent-gold: #c89d54;
+      --border-color: #e2e8f0;
+      --ok-bg: #f0fdf4;
+      --ok-border: #16a34a;
+      --ok-text: #166534;
+      --err-bg: #fef2f2;
+      --err-border: #dc2626;
+      --err-text: #991b1b;
+      --blue-bg: #eff6ff;
+      --blue-border: #2563eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.58;
+      padding-bottom: 60px;
+    }
+    header {
+      background: var(--brand-navy);
+      color: #fff;
+      padding: 1.75rem 1.5rem;
+      border-bottom: 4px solid var(--accent-gold);
+    }
+    .header-inner { max-width: 1140px; margin: 0 auto; }
+    .course-tag {
+      display: inline-block;
+      background: rgba(200,157,84,0.22);
+      color: #f6e0b5;
+      border: 1px solid var(--accent-gold);
+      padding: 0.22rem 0.7rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    header h1 { font-size: 1.72rem; margin-bottom: 0.35rem; }
+    header p { color: #cbd5e0; font-size: 0.95rem; max-width: 860px; }
+    .portal-nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+    .portal-nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.65rem 1.5rem;
+      overflow-x: auto;
+    }
+    .nav-link {
+      padding: 0.45rem 0.92rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .nav-link:hover { background: #edf2f7; color: var(--brand-navy); }
+    .nav-link.active { background: var(--brand-navy); color: #fff; }
+    .nav-link.gold-pill { border: 1px solid var(--accent-gold); background: #fffaf0; color: #8c631e; }
+    main { max-width: 1140px; margin: 1.5rem auto; padding: 0 1.25rem; }
+    .tab-bar { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 1.2rem; }
+    .tab-btn {
+      background: #fff;
+      border: 2px solid var(--border-color);
+      color: var(--brand-navy);
+      padding: 0.56rem 1.05rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--brand-navy); border-color: var(--brand-navy); color: #fff; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 1.15rem;
+    }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .preset-btn {
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: #f8fafc;
+      color: var(--brand-navy);
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .preset-btn.active { background: var(--brand-navy); border-color: var(--brand-navy); color: #fff; }
+    .mat-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.2rem; align-items: start; }
+    @media (max-width: 820px) { .mat-layout { grid-template-columns: 1fr; } }
+    table.mat-tbl { border-collapse: separate; border-spacing: 6px; width: 100%; }
+    table.mat-tbl th { font-size: 0.78rem; color: var(--text-secondary); font-weight: 700; text-align: center; padding: 4px; }
+    .mat-cell {
+      background: #f8fafc;
+      border: 2px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.55rem 0.35rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .mat-cell:hover { border-color: var(--brand-navy); background: #eff6ff; }
+    .mat-cell.row-hl, .mat-cell.col-hl { background: #fffbeb; border-color: #f59e0b; }
+    .mat-cell.selected { background: var(--brand-navy); color: #fff; border-color: var(--accent-gold); transform: scale(1.03); }
+    .mat-cell .val { font-size: 1.05rem; font-weight: 800; display: block; }
+    .mat-cell .idx { font-size: 0.72rem; opacity: 0.8; font-family: Consolas, monospace; }
+    .info-panel { background: #f8fafc; border: 1px solid var(--border-color); border-left: 4px solid var(--accent-gold); border-radius: 8px; padding: 1rem; }
+    .info-panel h3 { color: var(--brand-navy); font-size: 1rem; margin-bottom: 0.55rem; }
+    .info-row { font-size: 0.89rem; margin-bottom: 0.38rem; }
+    .arr1d-strip { display: flex; flex-wrap: wrap; gap: 0.55rem; margin: 0.9rem 0; }
+    .arr1d-box {
+      flex: 1;
+      min-width: 86px;
+      background: #f8fafc;
+      border: 2px solid var(--border-color);
+      border-radius: 8px;
+      padding: 0.65rem 0.4rem;
+      text-align: center;
+    }
+    .arr1d-box.cur { border-color: var(--brand-navy); background: #eff6ff; }
+    .arr1d-box.nxt { border-color: var(--accent-gold); background: #fffbeb; }
+    .arr1d-box .v { font-size: 1.15rem; font-weight: 800; color: var(--brand-navy); }
+    .arr1d-box .k { font-size: 0.78rem; color: var(--text-secondary); font-family: Consolas, monospace; }
+    .contrast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.85rem; margin-top: 0.75rem; }
+    .contrast-card { background: #f8fafc; border: 1px solid var(--border-color); border-left: 4px solid var(--brand-navy); border-radius: 8px; padding: 0.85rem 1rem; font-size: 0.9rem; }
+    .contrast-card.gold { border-left-color: var(--accent-gold); background: #fffdf8; }
+    .duel-card { background: #f8fafc; border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem 1.1rem; margin-bottom: 0.85rem; }
+    .duel-tag { display: inline-block; font-size: 0.74rem; font-weight: 700; background: #fef3c7; color: #92400e; padding: 0.14rem 0.5rem; border-radius: 4px; margin-bottom: 0.4rem; }
+    .duel-q { font-weight: 700; font-size: 0.94rem; margin-bottom: 0.65rem; }
+    .duel-opts { display: grid; gap: 0.42rem; }
+    .duel-opt {
+      display: flex;
+      gap: 0.55rem;
+      text-align: left;
+      padding: 0.52rem 0.8rem;
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .duel-opt:hover:not(:disabled) { border-color: var(--brand-navy); background: #eff6ff; }
+    .duel-opt.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 700; }
+    .duel-opt.err { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); text-decoration: line-through; }
+    .duel-exp { display: none; margin-top: 0.6rem; padding: 0.6rem 0.8rem; background: #fff; border-left: 4px solid var(--accent-gold); border-radius: 4px; font-size: 0.85rem; }
+    .duel-exp.show { display: block; }
+    code { background: #edf2f7; color: #0f172a; padding: 0.08rem 0.32rem; border-radius: 4px; font-family: Consolas, ui-monospace, monospace; font-size: 0.86em; }
+    footer { background: var(--brand-navy); color: #a0aec0; text-align: center; padding: 1.5rem; font-size: 0.86rem; margin-top: 2rem; }
+    footer strong { color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <span class="course-tag">YBS113 Final • Etkileşimli Atölye 2</span>
+      <h1>Dizi, 2B Matris ve Final Tuzak Atölyesi</h1>
+      <p>Tıklanabilir 2B matris indis ve RAM haritası, canlı <code>a[i]+1</code> vs <code>a[i+1]</code> karşılaştırması, 15 dizi ilk değer sorusu ve 20 final tuzak düellosu.</p>
+    </div>
+  </header>
+
+  <nav class="portal-nav">
+    <div class="portal-nav-inner">
+      <a href="index.html" class="nav-link">🏠 Ana Sayfa</a>
+      <a href="konu_calisma_rehberi.html" class="nav-link">📖 7 Ünite Konu Rehberi</a>
+      <a href="dongu_ve_fonksiyon_atolyesi.html" class="nav-link">🔄 Döngü &amp; Fonksiyon Atölyesi</a>
+      <a href="dizi_ve_matris_atolyesi.html" class="nav-link active">🧱 Dizi &amp; Matris Atölyesi</a>
+      <a href="final_deneme_sinavi.html" class="nav-link gold-pill">✍️ 7 Final Provası (200 Soru)</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="tab-bar">
+      <button type="button" class="tab-btn active" onclick="openTab('mat', this)">1. Canlı 1B &amp; 2B Matris Görselleştirici</button>
+      <button type="button" class="tab-btn" onclick="openTab('init', this)">2. Dizi İlk Değer &amp; İndis Testi (15 Soru)</button>
+      <button type="button" class="tab-btn" onclick="openTab('trap', this)">3. Final Tuzak Düellosu (20 Soru)</button>
+    </div>
+
+    <!-- TAB 1: MATRIX & 1D VISUALIZER -->
+    <section class="tab-panel active" id="tab-mat">
+      <div class="card">
+        <h2 style="color:var(--brand-navy);font-size:1.12rem;margin-bottom:0.35rem;">2 Boyutlu Matris İndis, Bellek ve Sütun Toplamı Keşfi</h2>
+        <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:0.85rem;">Herhangi bir hücreye tıkla: 0-tabanlı C indisi (<code>A[satır][sütun]</code>), bellekteki ardışık konumu, satır toplamı ve sütun toplamını (<code>sutun[j] += a[i][j]</code>) anında gör.</p>
+        <div class="preset-row">
+          <button type="button" class="preset-btn active" onclick="selectMatrix('m33', this)">3×3 Çıkmış Sınav Matrisi (A[1][1])</button>
+          <button type="button" class="preset-btn" onclick="selectMatrix('m34', this)">3×4 Slayt Matrisi (diziler.pdf s. 24)</button>
+          <button type="button" class="preset-btn" onclick="selectMatrix('m46', this)">4×6 Sütun Toplamları (diziler.pdf s. 28)</button>
+        </div>
+        <div class="mat-layout">
+          <div style="overflow-x:auto;" id="matTableWrap"></div>
+          <div class="info-panel" id="matInfo"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="color:var(--brand-navy);font-size:1.12rem;margin-bottom:0.35rem;">Kritik Slayt Ayrımı (diziler.pdf s. 9): <code>a[i] + 1</code> ile <code>a[i + 1]</code> Farkı</h2>
+        <p style="font-size:0.88rem;color:var(--text-secondary);">İndisi değiştirerek <strong>eleman değerini 1 artırmak</strong> ile <strong>bir sonraki elemanı okumak</strong> arasındaki farkı gör:</p>
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-top:0.75rem;flex-wrap:wrap;">
+          <label for="idxRange" style="font-weight:700;color:var(--brand-navy);font-size:0.9rem;">i değeri:</label>
+          <input type="range" id="idxRange" min="0" max="3" value="1" oninput="render1DContrast()" />
+          <strong id="idxVal" style="color:var(--brand-navy);font-family:Consolas,monospace;">i = 1</strong>
+        </div>
+        <div class="arr1d-strip" id="arr1dStrip"></div>
+        <div class="contrast-grid" id="contrastGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ARRAY INIT QUIZ -->
+    <section class="tab-panel" id="tab-init">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
+          <div>
+            <h2 style="color:var(--brand-navy);font-size:1.12rem;">Dizi İlk Değer, Bellek ve 2B İndis Testi (15 Soru)</h2>
+            <p style="font-size:0.87rem;color:var(--text-secondary);">Eksik/fazla ilk değer, çöp değer, boyutsuz tanım, ters yazdırma ve matris sınırları.</p>
+          </div>
+          <span style="font-size:0.88rem;font-weight:700;color:var(--brand-navy);">Doğru: <span id="aqScore">0</span> / 15</span>
+        </div>
+        <div id="aqWrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TRAP DUELS -->
+    <section class="tab-panel" id="tab-trap">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
+          <div>
+            <h2 style="color:var(--brand-navy);font-size:1.12rem;">Final Tuzak Düellosu (20 Hızlı Soru)</h2>
+            <p style="font-size:0.87rem;color:var(--text-secondary);">Geçmiş sınavlardan ve slayt tuzaklarından derlenmiş en çok şaşırtan 20 C/Algoritma kuralı.</p>
+          </div>
+          <span style="font-size:0.88rem;font-weight:700;color:var(--brand-navy);">Doğru: <span id="tdScore">0</span> / 20</span>
+        </div>
+        <div id="tdWrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Aksaray Üniversitesi (ASÜ) — YBS113 Algoritmaya Giriş ve Programlama</strong></p>
+    <p>Dizi, 2B Matris ve Final Tuzak Atölyesi • 35 etkileşimli pratik soru.</p>
+  </footer>
+
+  <script src="final_soru_bankasi.js"></script>
+  <script>
+    const STORAGE_KEY = 'ybs113_final_progress';
+    const L4 = ['A','B','C','D'];
+    const MATRICES = {
+      m33: {
+        name: 'A', label: '3×3 Geçmiş Sınav Matrisi',
+        data: [[11, 12, 13], [21, 99, 23], [31, 32, 33]],
+        defR: 1, defC: 1
+      },
+      m34: {
+        name: 'a', label: '3×4 Slayt Matrisi (diziler.pdf s. 24)',
+        data: [[4, 5, 3, 1], [0, 4, 3, 1], [1, 9, 7, 2]],
+        defR: 2, defC: 1
+      },
+      m46: {
+        name: 'a', label: '4×6 Sütun Toplamları (diziler.pdf s. 28)',
+        data: [
+          [2, 5, 1, 4, 3, 6],
+          [1, 3, 2, 0, 5, 2],
+          [4, 1, 6, 2, 1, 3],
+          [3, 2, 1, 5, 2, 1]
+        ],
+        defR: 3, defC: 5
+      }
+    };
+    const ARR1D = [10, 25, 40, 55, 70];
+    let curMatKey = 'm33', selR = 1, selC = 1;
+
+    function esc(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function fmt(s) { return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>'); }
+    function getProgress() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (e) { return {}; } }
+    function saveProgress(p) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch (e) {} }
+
+    function openTab(name, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+    }
+
+    function selectMatrix(key, btn) {
+      curMatKey = key;
+      selR = MATRICES[key].defR;
+      selC = MATRICES[key].defC;
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderMatrix();
+    }
+
+    function pickCell(r, c) {
+      selR = r;
+      selC = c;
+      renderMatrix();
+    }
+
+    function renderMatrix() {
+      const m = MATRICES[curMatKey];
+      const rows = m.data.length;
+      const cols = m.data[0].length;
+      let html = `<table class="mat-tbl"><thead><tr><th></th>`;
+      for (let c = 0; c < cols; c++) html += `<th>Sütun ${c}</th>`;
+      html += `</tr></thead><tbody>`;
+      for (let r = 0; r < rows; r++) {
+        html += `<tr><th>Satır ${r}</th>`;
+        for (let c = 0; c < cols; c++) {
+          const cls = ['mat-cell'];
+          if (r === selR && c === selC) cls.push('selected');
+          else if (r === selR) cls.push('row-hl');
+          else if (c === selC) cls.push('col-hl');
+          html += `<td><div class="${cls.join(' ')}" onclick="pickCell(${r},${c})"><span class="val">${m.data[r][c]}</span><span class="idx">[${r}][${c}]</span></div></td>`;
+        }
+        html += `</tr>`;
+      }
+      html += `</tbody></table>`;
+      document.getElementById('matTableWrap').innerHTML = html;
+
+      const val = m.data[selR][selC];
+      const rowSum = m.data[selR].reduce((a, b) => a + b, 0);
+      let colSum = 0;
+      for (let r = 0; r < rows; r++) colSum += m.data[r][selC];
+      const linearIdx = selR * cols + selC;
+      const total = rows * cols;
+      document.getElementById('matInfo').innerHTML = `
+        <h3>Seçili Hücre: <code>${m.name}[${selR}][${selC}]</code> = ${val}</h3>
+        <div class="info-row"><strong>Tanım:</strong> <code>int ${m.name}[${rows}][${cols}];</code> (${total} eleman)</div>
+        <div class="info-row"><strong>İnsan Sayımı vs C İndisi:</strong> ${selR + 1}. satır, ${selC + 1}. sütun &rarr; C indisi <code>[${selR}][${selC}]</code></div>
+        <div class="info-row"><strong>Ardışık RAM Sırası:</strong> ${linearIdx}. ofset (4 bayt int: <code>+${linearIdx * 4}</code> bayt | DOS 2 bayt: <code>+${linearIdx * 2}</code> bayt)</div>
+        <div class="info-row"><strong>Satır ${selR} Toplamı:</strong> <code>${rowSum}</code> • <strong>Sütun ${selC} Toplamı (sutun[${selC}]):</strong> <code>${colSum}</code></div>
+        <div class="info-row"><strong>Son Geçerli Hücre:</strong> <code>${m.name}[${rows - 1}][${cols - 1}]</code></div>
+      `;
+    }
+
+    function render1DContrast() {
+      const i = parseInt(document.getElementById('idxRange').value, 10);
+      document.getElementById('idxVal').textContent = `i = ${i}`;
+      document.getElementById('arr1dStrip').innerHTML = ARR1D.map((v, idx) => {
+        const cls = ['arr1d-box'];
+        if (idx === i) cls.push('cur');
+        if (idx === i + 1) cls.push('nxt');
+        return `<div class="${cls.join(' ')}"><div class="v">${v}</div><div class="k">a[${idx}]</div></div>`;
+      }).join('');
+      document.getElementById('contrastGrid').innerHTML = `
+        <div class="contrast-card">
+          <strong><code>a[i] + 1</code> &rarr; <code>a[${i}] + 1 = ${ARR1D[i]} + 1 = ${ARR1D[i] + 1}</code></strong><br>
+          Mavi kutudaki (<code>a[${i}]</code>) değeri alır ve üzerine <strong>1 ekler</strong>. Bir sonraki elemana geçmez!
+        </div>
+        <div class="contrast-card gold">
+          <strong><code>a[i + 1]</code> &rarr; <code>a[${i + 1}] = ${ARR1D[i + 1]}</code></strong><br>
+          İndisi 1 artırır ve sarı kutudaki <strong>bir sonraki elemanı</strong> okur!
+        </div>
+      `;
+    }
+
+    function renderQuizList(list, wrapId, scoreId, prefix) {
+      const p = getProgress();
+      const solved = p.arrSolved || {};
+      const updateScore = () => {
+        const pr = getProgress().arrSolved || {};
+        document.getElementById(scoreId).textContent = String(list.filter(x => pr[x.id]).length);
+      };
+      updateScore();
+      document.getElementById(wrapId).innerHTML = list.map((d, idx) => `
+        <div class="duel-card" id="${prefix}-${d.id}">
+          <span class="duel-tag">${esc(d.tag)}</span>
+          <div class="duel-q">${idx + 1}. ${fmt(d.q)}</div>
+          <div class="duel-opts">
+            ${d.options.map((o, oi) => `<button type="button" class="duel-opt" onclick="checkArrQuiz('${prefix}','${d.id}', ${oi}, ${d.answer}, '${scoreId}')"><strong>${L4[oi]})</strong><span>${fmt(o)}</span></button>`).join('')}
+          </div>
+          <div class="duel-exp" id="${prefix}exp-${d.id}"><strong>Açıklama:</strong> ${fmt(d.exp)}</div>
+        </div>
+      `).join('');
+    }
+
+    function checkArrQuiz(prefix, id, chosen, ans, scoreId) {
+      const card = document.getElementById(prefix + '-' + id);
+      card.querySelectorAll('.duel-opt').forEach((b, i) => {
+        b.disabled = true;
+        if (i === ans) b.classList.add('ok');
+        else if (i === chosen) b.classList.add('err');
+      });
+      document.getElementById(prefix + 'exp-' + id).classList.add('show');
+      if (chosen === ans) {
+        const p = getProgress();
+        p.arrSolved = p.arrSolved || {};
+        p.arrSolved[id] = true;
+        saveProgress(p);
+        const list = prefix === 'aq' ? ARRAY_INIT_QUIZ : TRAP_DUELS;
+        document.getElementById(scoreId).textContent = String(list.filter(x => p.arrSolved[x.id]).length);
+      }
+    }
+
+    renderMatrix();
+    render1DContrast();
+    renderQuizList(ARRAY_INIT_QUIZ, 'aqWrap', 'aqScore', 'aq');
+    renderQuizList(TRAP_DUELS, 'tdWrap', 'tdScore', 'td');
+  </script>
+</body>
+</html>
